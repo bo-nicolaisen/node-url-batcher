@@ -26,11 +26,14 @@ function createJSON(urlArray) {
 
   const jsonArray = urlArray.map(url => {
 
-    if (url.includes('fullscreen')) {
-      let myImageData={
-      img: url,
-      thumb: url.replace('fullscreen', 'thmb')
+    if (url.includes('fullscreen')){
+
+      let myURLstring=url.replace('\r','');
+    let myImageData={
+      img: myURLstring,
+      thumb: myURLstring.replace('fullscreen', 'thmb')
       };
+
       myURLS.images.push(myImageData);
       }
 
@@ -49,7 +52,7 @@ function createJSON(urlArray) {
 function saveUrlsToFile(text) {
 
 
-fs.writeFile('urls.jason', text, err => {
+fs.writeFile('urls.json', text, err => {
   if (err) {
     console.error(err);
   } else {
